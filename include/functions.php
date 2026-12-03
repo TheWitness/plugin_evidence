@@ -1019,7 +1019,7 @@ function evidence_show_host_data ($host_id, $scan_date) {
 		WHERE host.id = ?',
 		array($host_id));
 
-	print '<h3>' . $host['description'] . ' (' . $host['hostname'] . ', ' . $host['template_name'] . ')</h3>';
+	print '<h3>' . html_escape($host['description']) . ' (' . html_escape($host['hostname']) . ', ' . html_escape($host['template_name']) . ')</h3>';
 
 	if (!get_filter_request_var('actual')) {
 		print '<a href="' . $config['url_path'] . 'plugins/evidence/evidence_tab.php?' .
@@ -1033,11 +1033,11 @@ function evidence_show_host_data ($host_id, $scan_date) {
 		$data = plugin_evidence_actual_data($host);
 
 		if (isset($data['org_name'])) {
-			print $data['org_name'];
+			print html_escape($data['org_name']);
 		}
 
 		if (isset($data['org_id'])) {
-			print ' (ID ORG: ' . $data['org_id'] . ')' . '<br/>';
+			print ' (ID ORG: ' . html_escape($data['org_id']) . ')' . '<br/>';
 		}
 
 		// prepare actual data
@@ -1184,13 +1184,13 @@ function evidence_show_host_data ($host_id, $scan_date) {
 
 					foreach($data['snmp_info'][$date] as $key => $value) {
 						if (!is_array($value)) {
-							print $key . ': ' . $value . '<br/>';
+							print html_escape($key) . ': ' . html_escape($value) . '<br/>';
 						} else {
 
 							// nested array
 							foreach ($value as $xkey => $xvalue) {
 								
-								print $xkey . ': ' . $xvalue . '<br/>';
+								print html_escape($xkey) . ': ' . html_escape($xvalue) . '<br/>';
 							}
 						}
 					}
@@ -1212,7 +1212,7 @@ function evidence_show_host_data ($host_id, $scan_date) {
 
 						foreach ($entity as $key => $value) {
 							if ($value != '') {
-								print $key . ': ' . $value . ' | ';
+								print html_escape($key) . ': ' . html_escape($value) . ' | ';
 							}
 						}
 
@@ -1234,7 +1234,7 @@ function evidence_show_host_data ($host_id, $scan_date) {
 					print '<table class="cactiTable"><tr>';
 
 					foreach($data['mac'][$date] as $mac) {
-						print '<td>' . $mac . '</td>';
+						print '<td>' . html_escape($mac) . '</td>';
 						$count++;
 						if ($count > 5) {
 							$count = 0;
@@ -1258,7 +1258,7 @@ function evidence_show_host_data ($host_id, $scan_date) {
 					print '<table class="cactiTable"><tr>';
 
 					foreach($data['ip'][$date] as $ip) {
-						print '<td>' . $ip . '</td>';
+						print '<td>' . html_escape($ip) . '</td>';
 						$count++;
 						if ($count > 5) {
 							$count = 0;
@@ -1280,15 +1280,15 @@ function evidence_show_host_data ($host_id, $scan_date) {
 
 					foreach($data['spec'][$date] as $spec) {
 
-						print $spec['description'] . ': ';
+						print html_escape($spec['description']) . ': ';
 						print display_tooltip('OID: ' . $spec['oid']);
 
 						if (!is_array($spec['value'])) {
-							print $spec['value'];
+							print html_escape($spec['value']);
 						} else {
 							// nested array
 							foreach ($spec['value'] as $key => $value) {
-								print implode(', ', $value);
+								print html_escape(implode(', ', $value));
 							}
 						}
 
@@ -1307,15 +1307,15 @@ function evidence_show_host_data ($host_id, $scan_date) {
 
 					foreach($data['opt'][$date] as $opt) {
 
-						print $opt['description'] . ': ';
+						print html_escape($opt['description']) . ': ';
 						print display_tooltip('OID: ' . $opt['oid']);
 
 						if (!is_array($opt['value'])) {
-							print $opt['value'];
+							print html_escape($opt['value']);
 						} else {
 							// nested array
 							foreach ($opt['value'] as $key => $value) {
-								print implode(', ', $value);
+								print html_escape(implode(', ', $value));
 							}
 						}
 
@@ -1345,11 +1345,11 @@ function evidence_show_host_info ($data, $host_id) {
 	$short = false;
 
 	if (isset($data['org_name'])) {
-		print $data['org_name'];
+		print html_escape($data['org_name']);
 	}
 
 	if (isset($data['org_id'])) {
-		print ' (' . $data['org_id'] . ')';
+		print ' (' . html_escape($data['org_id']) . ')';
 	}
 
 	if (isset($data['snmp_info'])) {
@@ -1358,7 +1358,7 @@ function evidence_show_host_info ($data, $host_id) {
 		print '<table class="cactiTable"><tr class="top">';
 
 		foreach ($data['snmp_info'][0] as $key => $value) {
-			print '<tr><td>' . preg_replace('/[^[:print:]\r\n]/', '', $key) . ':</td><td> ' . preg_replace('/[^[:print:]\r\n]/', '', $value) . '</td></tr>';
+			print '<tr><td>' . html_escape(preg_replace('/[^[:print:]\r\n]/', '', $key)) . ':</td><td> ' . html_escape(preg_replace('/[^[:print:]\r\n]/', '', $value)) . '</td></tr>';
 		}
 		print '</table>';
 	}
@@ -1377,7 +1377,7 @@ function evidence_show_host_info ($data, $host_id) {
 			print '<td>';
 			foreach ($row as $key => $value) {
 				if ($value != '') {
-					print $key . ': ' . $value . '<br/>';
+					print html_escape($key) . ': ' . html_escape($value) . '<br/>';
 				}
 			}
 			print '</td>';
@@ -1396,7 +1396,7 @@ function evidence_show_host_info ($data, $host_id) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['mac'] as $mac) {
-			print '<td>' . $mac . '</td>';
+			print '<td>' . html_escape($mac) . '</td>';
 			$count++;
 			if ($count > 4) {
 				$count = 0;
@@ -1412,7 +1412,7 @@ function evidence_show_host_info ($data, $host_id) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['ip'] as $ip) {
-			print '<td>' . $ip . '</td>';
+			print '<td>' . html_escape($ip) . '</td>';
 			$count++;
 			if ($count > 4) {
 				$count = 0;
@@ -1426,15 +1426,15 @@ function evidence_show_host_info ($data, $host_id) {
 		print '<br/><span class="bold">' . $datatypes['spec'] . ':</span><br/>';
 
 		foreach ($data['spec'] as $row) {
-			print $row['description'] . ': ';
+			print html_escape($row['description']) . ': ';
 			print display_tooltip('OID: ' . $row['oid']);
 
 			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
+				print html_escape($row['value']) . '</br>';
 			} else {
 				// nested array
 				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
+					print html_escape(implode(', ', $value));
 				}
 				print '<br/>';
 			}
@@ -1445,15 +1445,15 @@ function evidence_show_host_info ($data, $host_id) {
 		print '<br/><span class="bold">' . $datatypes['opt'] . ':</span><br/>';
 
 		foreach ($data['opt'] as $row) {
-			print $row['description'] . ': ';
+			print html_escape($row['description']) . ': ';
 			print display_tooltip('OID: ' . $row['oid']);
 
 			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
+				print html_escape($row['value']) . '</br>';
 			} else {
 				// nested array
 				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
+					print html_escape(implode(', ', $value));
 				}
 				print '<br/>';
 			}
@@ -1468,11 +1468,11 @@ function evidence_show_actual_data ($data) {
 	include_once($config['base_path'] . '/plugins/evidence/include/arrays.php');
 
 	if (isset($data['org_name'])) {
-		print $data['org_name'];
+		print html_escape($data['org_name']);
 	}
 
 	if (isset($data['org_id'])) {
-		print ' (' . $data['org_id'] . ')';
+		print ' (' . html_escape($data['org_id']) . ')';
 	}
 
 	if (isset($data['snmp_info'])) {
@@ -1484,7 +1484,7 @@ function evidence_show_actual_data ($data) {
 			print '<td>';
 			foreach ($row as $key => $value) {
 				if ($value != '') {
-					print preg_replace('/[^[:print:]\r\n]/', '', $key) . ': ' . preg_replace('/[^[:print:]\r\n]/', '', $value) . '<br/>';
+					print html_escape(preg_replace('/[^[:print:]\r\n]/', '', $key)) . ': ' . html_escape(preg_replace('/[^[:print:]\r\n]/', '', $value)) . '<br/>';
 				}
 			}
 			print '</td>';
@@ -1502,7 +1502,7 @@ function evidence_show_actual_data ($data) {
 			print '<td>';
 			foreach ($row as $key => $value) {
 				if ($value != '') {
-					print $key . ': ' . $value . '<br/>';
+					print html_escape($key) . ': ' . html_escape($value) . '<br/>';
 				}
 			}
 			print '</td>';
@@ -1517,7 +1517,7 @@ function evidence_show_actual_data ($data) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['mac'] as $mac) {
-			print '<td>' . $mac . '</td>';
+			print '<td>' . html_escape($mac) . '</td>';
 			$count++;
 			if ($count > 4) {
 				$count = 0;
@@ -1533,7 +1533,7 @@ function evidence_show_actual_data ($data) {
 		print '<table class="cactiTable"><tr>';
 
 		foreach ($data['ip'] as $ip) {
-			print '<td>' . $ip . '</td>';
+			print '<td>' . html_escape($ip) . '</td>';
 			$count++;
 			if ($count > 4) {
 				$count = 0;
@@ -1547,15 +1547,15 @@ function evidence_show_actual_data ($data) {
 		print '<br/><span class="bold">' . $datatypes['spec'] . ':</span><br/>';
 
 		foreach ($data['spec'] as $row) {
-			print $row['description'] . ': ';
+			print html_escape($row['description']) . ': ';
 			print display_tooltip('OID: ' . $row['oid']);
 
 			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
+				print html_escape($row['value']) . '</br>';
 			} else {
 				// nested array
 				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
+					print html_escape(implode(', ', $value));
 				}
 				print '<br/>';
 			}
@@ -1566,15 +1566,15 @@ function evidence_show_actual_data ($data) {
 		print '<br/><span class="bold">' . $datatypes['opt'] . ':</span><br/>';
 
 		foreach ($data['opt'] as $row) {
-			print $row['description'] . ': ';
+			print html_escape($row['description']) . ': ';
 			print display_tooltip('OID: ' . $row['oid']);
 
 			if (!is_array($row['value'])) {
-				print $row['value'] . '</br>';
+				print html_escape($row['value']) . '</br>';
 			} else {
 				// nested array
 				foreach ($row['value'] as $key => $value) {
-					print implode(', ', $value);
+					print html_escape(implode(', ', $value));
 				}
 				print '<br/>';
 			}
